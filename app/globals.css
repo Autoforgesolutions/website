@@ -1,0 +1,359 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@300..700&display=swap');
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ── Tailwind v4 theme tokens ── */
+@theme {
+  --color-red:        rgb(180, 16, 29);;
+  --color-red-glow:   rgba(180, 16, 29, 0.35);
+  --color-red-dim:    rgba(180, 16, 29, 0.12);
+  --color-site-white:    #FAFAFA;
+  --color-site-black:    #050507;
+  --color-glass:         rgba(255, 255, 255, 0.04);
+  --color-glass-border:  rgba(255, 255, 255, 0.08);
+  --color-dark:          #0A0A0C;
+
+  --font-bebas:   'Bebas Neue', sans-serif;
+  --font-grotesk: 'Space Grotesk', sans-serif;
+}
+
+.bg-theme {
+  background-color: var(--color-orange);
+}
+
+.color-theme {
+  color: var(--color-orange);
+}
+
+/* ── Base ── */
+/* box-sizing only — never override margin/padding here, it kills Tailwind utilities */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: #050507;
+  color: #FAFAFA;
+  font-family: 'Space Grotesk', sans-serif;
+  cursor: auto;
+}
+
+/* ── Keyframes (can't be expressed as Tailwind utilities) ── */
+@keyframes noiseAnim {
+  0%,100% { transform: translate(0,0) }
+  10%     { transform: translate(-2%,-2%) }
+  20%     { transform: translate(2%,-1%) }
+  30%     { transform: translate(-1%,2%) }
+  40%     { transform: translate(2%,1%) }
+  50%     { transform: translate(-2%,0) }
+  60%     { transform: translate(1%,-2%) }
+  70%     { transform: translate(-1%,1%) }
+  80%     { transform: translate(2%,2%) }
+  90%     { transform: translate(-1%,-1%) }
+}
+
+@keyframes gridDrift {
+  0%   { background-position: 0 0 }
+  100% { background-position: 80px 80px }
+}
+
+@keyframes orbFloat1 {
+  0%,100% { transform: translate(0,0) }
+  50%     { transform: translate(30px,20px) }
+}
+
+@keyframes orbFloat2 {
+  0%,100% { transform: translate(0,0) }
+  50%     { transform: translate(-25px,-15px) }
+}
+
+@keyframes streakMove {
+  0%   { opacity: 0; transform: translateX(-40px) rotate(-15deg) }
+  30%  { opacity: 0.6 }
+  70%  { opacity: 0.35 }
+  100% { opacity: 0;  transform: translateX(40px)  rotate(-15deg) }
+}
+
+@keyframes scrollThumb {
+  0%   { transform: translateY(0);    opacity: 1 }
+  60%  { transform: translateY(14px); opacity: 0.3 }
+  100% { transform: translateY(0);    opacity: 1 }
+}
+
+@keyframes typeBlink {
+  0%,100% { opacity: 1 }
+  50%     { opacity: 0 }
+}
+
+@keyframes pulseDot {
+  0%,100% { opacity: 1; transform: scale(1) }
+  50%     { opacity: 0.5; transform: scale(1.5) }
+}
+
+/* ── Utility classes for things Tailwind can't express inline ── */
+
+/* Noise overlay animation */
+.animate-noise {
+  animation: noiseAnim 0.4s steps(1) infinite;
+}
+
+/* Grid lines background — complex multi-bg + mask */
+.bg-grid-lines {
+  background-image:
+    linear-gradient(rgba(255,85,0,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,85,0,0.025) 1px, transparent 1px);
+  background-size: 80px 80px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 50%, black 20%, transparent 70%);
+  animation: gridDrift 20s linear infinite;
+}
+
+/* Orb animations */
+.animate-orb-1 { animation: orbFloat1 12s ease-in-out infinite; }
+.animate-orb-2 { animation: orbFloat2 15s ease-in-out infinite; }
+
+/* Streak animations */
+.animate-streak-1 { animation: streakMove 4s ease-in-out infinite 0s; }
+.animate-streak-2 { animation: streakMove 4s ease-in-out infinite 1.5s; }
+.animate-streak-3 { animation: streakMove 4s ease-in-out infinite 3s; }
+
+/* Scroll thumb bounce */
+.animate-scroll-thumb { animation: scrollThumb 2s ease-in-out infinite; }
+
+/* Typewriter cursor blink */
+.animate-type-blink { animation: typeBlink 0.7s step-end infinite; }
+
+/* Marquee brand ticker */
+@keyframes marquee {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.marquee { position: relative; }
+
+.marquee-track {
+  display: inline-flex;
+  width: max-content;
+  animation: marquee 28s linear infinite;
+}
+
+/* Badge dot pulse */
+.animate-pulse-dot { animation: pulseDot 2s ease-in-out infinite; }
+
+/* Btn shine slide on hover — needs group */
+.btn-shine-track {
+  position: absolute;
+  top: 0; left: -100%;
+  width: 60%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.18), transparent);
+  transition: left 0.5s ease;
+}
+.group:hover .btn-shine-track { left: 150%; }
+
+/* Gradient overlays — complex multi-stop gradients */
+.bg-vignette {
+  background: radial-gradient(ellipse 90% 80% at 50% 50%, transparent 30%, rgba(5,5,7,0.72) 100%);
+}
+
+.bg-gradient-bottom {
+  background: linear-gradient(
+    to bottom,
+    rgba(5,5,7,0.5)  0%,
+    rgba(5,5,7,0.0) 30%,
+    rgba(5,5,7,0.0) 65%,
+    rgba(5,5,7,0.85) 100%
+  );
+}
+
+/* Headline gradient text */
+.text-gradient-orange {
+  background: linear-gradient(135deg, #B30E1C 0%, #FF8C42 50%, #FF3D00 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 0 40px rgba(255,85,0,0.45));
+}
+
+/* Typewriter cursor — injected via innerHTML in useScrollVideo, can't use Tailwind */
+.type-cursor {
+  display: inline-block;
+  color: #B30E1C;
+  animation: typeBlink 0.7s step-end infinite;
+  margin-left: 2px;
+  text-shadow: 0 0 12px #B30E1C;
+}
+
+/* Nav underline hover */
+.nav-link-underline {
+  position: relative;
+  padding-bottom: 3px;
+}
+.nav-link-underline::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 0; height: 1px;
+  background: #B30E1C;
+  transition: width 0.3s ease;
+}
+.nav-link-underline:hover::after { width: 100%; }
+
+/* Navbar scroll states — toggled by useNavbarScroll hook */
+#navbar.scrolled {
+  background: rgba(5, 5, 7, 0.78);
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(22px) saturate(1.4);
+}
+
+#navbar.hidden  { transform: translateY(-100%); }
+#navbar.visible { transform: translateY(0); }
+
+@theme inline {
+  --font-heading:        var(--font-sans);
+  --font-sans:        var(--font-sans);
+  --color-sidebar-ring:        var(--sidebar-ring);
+  --color-sidebar-border:        var(--sidebar-border);
+  --color-sidebar-accent-foreground:        var(--sidebar-accent-foreground);
+  --color-sidebar-accent:        var(--sidebar-accent);
+  --color-sidebar-primary-foreground:        var(--sidebar-primary-foreground);
+  --color-sidebar-primary:        var(--sidebar-primary);
+  --color-sidebar-foreground:        var(--sidebar-foreground);
+  --color-sidebar:        var(--sidebar);
+  --color-chart-5:        var(--chart-5);
+  --color-chart-4:        var(--chart-4);
+  --color-chart-3:        var(--chart-3);
+  --color-chart-2:        var(--chart-2);
+  --color-chart-1:        var(--chart-1);
+  --color-ring:        var(--ring);
+  --color-input:        var(--input);
+  --color-border:        var(--border);
+  --color-destructive:        var(--destructive);
+  --color-accent-foreground:        var(--accent-foreground);
+  --color-accent:        var(--accent);
+  --color-muted-foreground:        var(--muted-foreground);
+  --color-muted:        var(--muted);
+  --color-secondary-foreground:        var(--secondary-foreground);
+  --color-secondary:        var(--secondary);
+  --color-primary-foreground:        var(--primary-foreground);
+  --color-primary:        var(--primary);
+  --color-popover-foreground:        var(--popover-foreground);
+  --color-popover:        var(--popover);
+  --color-card-foreground:        var(--card-foreground);
+  --color-card:        var(--card);
+  --color-foreground:        var(--foreground);
+  --color-background:        var(--background);
+  --radius-sm:        calc(var(--radius) * 0.6);
+  --radius-md:        calc(var(--radius) * 0.8);
+  --radius-lg:        var(--radius);
+  --radius-xl:        calc(var(--radius) * 1.4);
+  --radius-2xl:        calc(var(--radius) * 1.8);
+  --radius-3xl:        calc(var(--radius) * 2.2);
+  --radius-4xl:        calc(var(--radius) * 2.6);
+}
+
+:root {
+  --background:        oklch(1 0 0);
+  --foreground:        oklch(0.145 0 0);
+  --card:        oklch(1 0 0);
+  --card-foreground:        oklch(0.145 0 0);
+  --popover:        oklch(1 0 0);
+  --popover-foreground:        oklch(0.145 0 0);
+  --primary:        oklch(0.205 0 0);
+  --primary-foreground:        oklch(0.985 0 0);
+  --secondary:        oklch(0.97 0 0);
+  --secondary-foreground:        oklch(0.205 0 0);
+  --muted:        oklch(0.97 0 0);
+  --muted-foreground:        oklch(0.556 0 0);
+  --accent:        oklch(0.97 0 0);
+  --accent-foreground:        oklch(0.205 0 0);
+  --destructive:        oklch(0.577 0.245 27.325);
+  --border:        oklch(0.922 0 0);
+  --input:        oklch(0.922 0 0);
+  --ring:        oklch(0.708 0 0);
+  --chart-1:        oklch(0.87 0 0);
+  --chart-2:        oklch(0.556 0 0);
+  --chart-3:        oklch(0.439 0 0);
+  --chart-4:        oklch(0.371 0 0);
+  --chart-5:        oklch(0.269 0 0);
+  --radius:        0.625rem;
+  --sidebar:        oklch(0.985 0 0);
+  --sidebar-foreground:        oklch(0.145 0 0);
+  --sidebar-primary:        oklch(0.205 0 0);
+  --sidebar-primary-foreground:        oklch(0.985 0 0);
+  --sidebar-accent:        oklch(0.97 0 0);
+  --sidebar-accent-foreground:        oklch(0.205 0 0);
+  --sidebar-border:        oklch(0.922 0 0);
+  --sidebar-ring:        oklch(0.708 0 0);
+}
+
+.dark {
+  --background:        oklch(0.145 0 0);
+  --foreground:        oklch(0.985 0 0);
+  --card:        oklch(0.205 0 0);
+  --card-foreground:        oklch(0.985 0 0);
+  --popover:        oklch(0.205 0 0);
+  --popover-foreground:        oklch(0.985 0 0);
+  --primary:        oklch(0.922 0 0);
+  --primary-foreground:        oklch(0.205 0 0);
+  --secondary:        oklch(0.269 0 0);
+  --secondary-foreground:        oklch(0.985 0 0);
+  --muted:        oklch(0.269 0 0);
+  --muted-foreground:        oklch(0.708 0 0);
+  --accent:        oklch(0.269 0 0);
+  --accent-foreground:        oklch(0.985 0 0);
+  --destructive:        oklch(0.704 0.191 22.216);
+  --border:        oklch(1 0 0 / 10%);
+  --input:        oklch(1 0 0 / 15%);
+  --ring:        oklch(0.556 0 0);
+  --chart-1:        oklch(0.87 0 0);
+  --chart-2:        oklch(0.556 0 0);
+  --chart-3:        oklch(0.439 0 0);
+  --chart-4:        oklch(0.371 0 0);
+  --chart-5:        oklch(0.269 0 0);
+  --sidebar:        oklch(0.205 0 0);
+  --sidebar-foreground:        oklch(0.985 0 0);
+  --sidebar-primary:        oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground:        oklch(0.985 0 0);
+  --sidebar-accent:        oklch(0.269 0 0);
+  --sidebar-accent-foreground:        oklch(0.985 0 0);
+  --sidebar-border:        oklch(1 0 0 / 10%);
+  --sidebar-ring:        oklch(0.556 0 0);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+}
+
+
+@keyframes dash {
+  0% {
+    stroke-dasharray: 10 1000;
+    stroke-dashoffset: 1000;
+  }
+  100% {
+    stroke-dasharray: 10 1000;
+    stroke-dashoffset: -1000;
+  }
+}
+
+.animate-line {
+  animation: dash 8s linear infinite;
+}
+
+.animate-line-slow {
+  animation: dash 12s linear infinite;
+}
+
+.animate-line-fast {
+  animation: dash 6s linear infinite;
+}
