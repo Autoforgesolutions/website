@@ -4,7 +4,6 @@
 import { useEffect, useRef } from "react";
 import { useLenis }        from "@/hooks/useLenis";
 import { useScrollVideo }  from "@/hooks/useScrollVideo";
-import { useNavbarScroll } from "@/hooks/useNavbarScroll";
 import { SCENES }          from "@/hooks/scenes";
 
 const SCROLL_DISTANCE = 7000;
@@ -45,7 +44,6 @@ export default function Hero() {
   const heroRef = useRef(null);
 
   useLenis();
-  useNavbarScroll();
   useScrollVideo("hero-video", "hero-canvas", SCROLL_DISTANCE);
 
   // Floating dust particles
@@ -249,4 +247,3 @@ export default function Hero() {
     </main>
   );
 }
-

@@ -1,24 +1,45 @@
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import IndustrialSection from "@/components/IndustrialSection"
-import AIEnginesSection from "@/components/AIEnginesSection";
+import DealerTypesSection from "@/components/DealerTypesSection";
+import EnginesOverviewSection from "@/components/EnginesOverviewSection";
+import InventoryLotSection from "@/components/InventoryLotSection";
 import HowItWorks from "@/components/HowItWorks";
 import BuiltForResults from "@/components/BuiltForResults";
-import CTA from "@/components/Cta";
-import Testimonials from "@/components/Testimonials";
+import {
+  CapabilitiesIndex,
+  DayWithStore,
+  DemoRequestSection,
+  ROIEstimator,
+  SystemStrip,
+  ThreeMovesSection,
+  TrustSection,
+} from "@/components/AdditionalSections";
+import LoginDashboardSection, {
+  LoginShowcaseSection,
+} from "@/components/LoginDashboardSection";
 import Footer from "@/components/Footer";
 
 export default function Home() {
   return (
     <>
-      <Header />
       <Hero />
+      <Header />
       <IndustrialSection/>
-      <AIEnginesSection/>
+      <DealerTypesSection />
+      <EnginesOverviewSection />
+      <InventoryLotSection />
       <HowItWorks/>
+      <DayWithStore />
+      <CapabilitiesIndex />
       <BuiltForResults/>
-      <CTA/>
-      <Testimonials/>
+      <ROIEstimator />
+      <LoginShowcaseSection />
+      <ThreeMovesSection />
+      <SystemStrip />
+      <TrustSection />
+      <DemoRequestSection />
+      <LoginDashboardSection />
       <Footer/>
     </>
   );

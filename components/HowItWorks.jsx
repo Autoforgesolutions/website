@@ -72,6 +72,7 @@ export default function HowItWorks() {
 
   return (
     <section
+      id="plug-in"
       ref={sectionRef}
       className="relative bg-[#050507] text-white pt-32 pb-48 lg:pb-0"
       style={{ overflowX: "clip" }}

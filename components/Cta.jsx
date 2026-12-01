@@ -104,6 +104,7 @@ export default function CTA() {
 
   return (
     <section
+      id="demo"
       ref={sectionRef}
       className="relative w-full overflow-hidden"
       style={{

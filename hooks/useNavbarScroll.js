@@ -7,46 +7,25 @@ import { useEffect } from "react";
 export const useNavbarScroll = () => {
   useEffect(() => {
     const navbar = document.getElementById("navbar");
+    const triggerSection = document.getElementById("problem");
 
-    if (!navbar) return;
-
-    let lastScrollY = 0;
-    let navHidden = false;
+    if (!navbar || !triggerSection) return;
 
     const handleScroll = () => {
-      const currentY = window.scrollY;
-
-      // Background blur effect
-      if (currentY > 60) {
+      if (window.scrollY > 60) {
         navbar.classList.add("scrolled");
       } else {
         navbar.classList.remove("scrolled");
       }
 
-      // Hide navbar on scroll down
-      if (currentY > lastScrollY + 8 && currentY > 200) {
-        if (!navHidden) {
-          navbar.classList.add("hidden");
-          navbar.classList.remove("visible");
-          navHidden = true;
-        }
-      }
-
-      // Show navbar on scroll up
-      else if (currentY < lastScrollY - 8) {
-        if (navHidden) {
-          navbar.classList.remove("hidden");
-          navbar.classList.add("visible");
-          navHidden = false;
-        }
-      }
-
-      lastScrollY = currentY;
+      navbar.classList.toggle(
+        "nav-before-trigger",
+        triggerSection.getBoundingClientRect().top > 0,
+      );
     };
 
-    window.addEventListener("scroll", handleScroll, {
-      passive: true,
-    });
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
 
     return () => {
       window.removeEventListener("scroll", handleScroll);
