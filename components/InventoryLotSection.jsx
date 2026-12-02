@@ -355,7 +355,7 @@ export default function InventoryLotSection() {
 
             <form
               onSubmit={findVehicle}
-              className="flex gap-2 rounded-xl border border-black/10 bg-white p-3 shadow-[0_12px_35px_rgba(17,17,19,0.04)]"
+              className="order-[-1] xl:order-1 flex gap-2 rounded-xl border border-black/10 bg-white p-3 shadow-[0_12px_35px_rgba(17,17,19,0.04)]"
             >
               <input
                 type="search"
@@ -372,16 +372,16 @@ export default function InventoryLotSection() {
                 Find
               </button>
             </form>
-            <p
+            {/* <p
               aria-live="polite"
               className="min-h-4 font-grotesk text-[10px] text-[#71717a]"
             >
               {searchMessage}
-            </p>
+            </p> */}
 
             <div
               aria-live="polite"
-              className="min-h-[205px] flex-1 rounded-2xl border border-black/10 bg-white p-5 shadow-[0_12px_35px_rgba(17,17,19,0.04)]"
+              className="min-h-[205px] order-[-1] xl:order-1 flex-1 rounded-2xl border border-black/10 bg-white p-5 shadow-[0_12px_35px_rgba(17,17,19,0.04)]"
             >
               {selectedVehicle ? (
                 <>

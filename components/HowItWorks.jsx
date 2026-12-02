@@ -135,7 +135,7 @@ export default function HowItWorks() {
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#050507] via-transparent to-transparent opacity-90" />
                   </div>
-                  <img
+                  {/* <img
                     src={step.carImg}
                     alt={step.label}
                     className="absolute bottom-[-15%] left-0 right-0 ml-auto mr-auto w-[90%] max-w-none"
@@ -144,7 +144,7 @@ export default function HowItWorks() {
                       transform: "scale(1)",
                       transition: "transform 700ms",
                     }}
-                  />
+                  /> */}
                 </div>
                 {/* Text */}
                 <div className="relative pl-8 border-l border-white/10">
@@ -289,7 +289,7 @@ export default function HowItWorks() {
                 </svg>
 
                 {/* Floating Cars (3D effect outside bounds) */}
-                {STEPS.map((step, i) => {
+                {/* {STEPS.map((step, i) => {
                   const isActive = activeStep === i;
 
                   const bottomOffsets = ["-10%", "-10%", "-10%"];
@@ -311,7 +311,7 @@ export default function HowItWorks() {
                       }}
                     />
                   );
-                })}
+                })} */}
               </div>
             </div>
           </div>

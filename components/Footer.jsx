@@ -14,15 +14,22 @@ export default function Footer() {
     <footer className="border-t border-white/10 bg-[#050507] px-6 py-8 text-white md:px-12">
       <div className="mx-auto flex max-w-[1240px] flex-col gap-6">
         <div className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-center">
-          <a href="#hero" aria-label="Auto Forge LLC, back to top" className="flex shrink-0 items-center gap-3 no-underline">
-            <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
-              <path d="M3 28 16 4l13 24M9.5 21h13" fill="none" stroke="#c4cad4" strokeWidth="2.2" strokeLinejoin="round" />
-              <path d="m16 9 1.7 3.5 3.5 1.5-3.5 1.7-1.7 3.5-1.7-3.5-3.5-1.7 3.5-1.5z" fill="#B30E1C" />
-            </svg>
-            <span className="font-bebas text-lg tracking-[0.12em] text-white">
-              Auto Forge
-              <small className="mt-1 block font-grotesk text-[9px] tracking-[0.3em] text-white/45">LLC</small>
-            </span>
+          <a
+            href="#hero"
+            aria-label="Auto Forge LLC, back to top"
+            className="flex h-[70px] w-[200px] shrink-0 items-center no-underline"
+          >
+            <span
+              role="img"
+              aria-label="Auto Forge LLC"
+              className="h-[70px] w-[200px]"
+              style={{
+                backgroundImage: "url('logo.svg')",
+                backgroundPosition: "center",
+                backgroundRepeat: "no-repeat",
+                backgroundSize: "contain",
+              }}
+            />
           </a>
 
           <nav aria-label="Footer navigation" className="flex flex-wrap gap-x-6 gap-y-3">
