@@ -1,57 +1,88 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavbarScroll } from "@/hooks/useNavbarScroll";
+
+const logoStyles = `
+@keyframes iconFlipIn {
+  0% { transform: rotateY(-180deg) scale(0.5); opacity: 0; }
+  100% { transform: rotateY(0deg) scale(1); opacity: 1; }
+}
+@keyframes logoZoom {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.18); }
+  100% { transform: scale(1); }
+}
+@keyframes bgGlowFlash {
+  0% { opacity: 0; transform: scale(0.8); }
+  40% { opacity: 1; transform: scale(1.1); }
+  100% { opacity: 0; transform: scale(1.3); }
+}
+.logo-svg-wrap { perspective: 800px; }
+.logo-image-anim {
+  transform-origin: 50% 50%;
+  animation: iconFlipIn 0.85s cubic-bezier(0.22,1,0.36,1) forwards;
+}
+.logo-zoom-anim {
+  animation: logoZoom 0.7s cubic-bezier(0.34,1.56,0.64,1) 1.65s forwards;
+}
+.logo-bg-glow {
+  position: absolute;
+  inset: -8px;
+  border-radius: 12px;
+  background: radial-gradient(ellipse at center, rgba(179,14,28,0.6) 0%, rgba(179,14,28,0) 70%);
+  opacity: 0;
+  pointer-events: none;
+  animation: bgGlowFlash 1s ease-out 1.65s forwards;
+}
+`;
 
 const links = [
   { label: "Dealers", href: "#who" },
   { label: "Engines", href: "#engines" },
   { label: "The lot", href: "#lot" },
   { label: "Everything", href: "#index" },
-  { label: "Value", href: "#roi" },
 ];
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [logoAnimated, setLogoAnimated] = useState(false);
   useNavbarScroll();
+
+  useEffect(() => {
+    const timeout = window.setTimeout(() => setLogoAnimated(true), 1100);
+    return () => window.clearTimeout(timeout);
+  }, []);
 
   return (
     <header
       id="navbar"
       className="nav-before-trigger fixed inset-x-0 top-0 z-[1000] w-full border-b border-white/10 bg-[#050507]/80 px-[max(16px,3.5vw)] backdrop-blur-xl transition-transform duration-300"
     >
-      <div className="mx-auto flex h-[72px] max-w-[1500px] items-center justify-between gap-6">
+      <style>{logoStyles}</style>
+      <div className="mx-auto flex max-w-[1500px] items-center justify-between gap-6 py-3">
         <a
           href="#hero"
           aria-label="Auto Forge LLC, back to top"
-          className="flex shrink-0 items-center gap-3 no-underline"
+          className="logo-svg-wrap relative flex h-[70px] w-[200px] shrink-0 items-center no-underline"
           onClick={() => setMenuOpen(false)}
         >
-          <svg
-            viewBox="0 0 32 32"
-            width="32"
-            height="32"
-            aria-hidden="true"
-            className="shrink-0"
-          >
-            <path
-              d="M3 28 16 4l13 24M9.5 21h13"
-              fill="none"
-              stroke="#FAFAFA"
-              strokeWidth="2.2"
-              strokeLinejoin="round"
-            />
-            <path
-              d="m16 9 1.7 3.5 3.5 1.5-3.5 1.7-1.7 3.5-1.7-3.5-3.5-1.7 3.5-1.5z"
-              fill="#B30E1C"
-            />
-          </svg>
-          <span className="font-bebas text-lg tracking-[0.12em] text-white">
-            Auto Forge
-            <small className="mt-1 block font-grotesk text-[9px] tracking-[0.3em] text-white/45">
-              LLC
-            </small>
-          </span>
+          {logoAnimated && <span className="logo-bg-glow" />}
+          <span
+            role="img"
+            aria-label="Auto Forge LLC"
+            className={
+              logoAnimated ? "logo-image-anim logo-zoom-anim" : "opacity-0"
+            }
+            style={{
+              backgroundImage: "url('logo.svg')",
+              backgroundPosition: "center",
+              backgroundRepeat: "no-repeat",
+              backgroundSize: "contain",
+              height: 70,
+              width: 200,
+            }}
+          />
         </a>
 
         <nav

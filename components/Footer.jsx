@@ -3,7 +3,6 @@ const FOOTER_LINKS = [
   ["Engines", "#engines"],
   ["The lot", "#lot"],
   ["Everything", "#index"],
-  ["Value", "#roi"],
   ["Client login", "#login"],
   ["Demo", "#lead-request"],
 ];
@@ -36,6 +35,7 @@ export default function Footer() {
         </div>
         <p className="border-t border-white/[0.07] pt-5 font-grotesk text-[10px] leading-5 text-white/30">
           © {year} Auto Forge LLC. Examples, dealers, lenders and figures on this page are illustrative.
+          {" "}Contact: <a className="text-white/50 underline decoration-white/15 underline-offset-2 hover:text-white/75" href="mailto:chance@autoforgesolutions.com">chance@autoforgesolutions.com</a>
         </p>
       </div>
     </footer>

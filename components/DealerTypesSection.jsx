@@ -4,7 +4,7 @@ import { useState } from "react";
 
 const DEALER_TYPES = [
   {
-    name: "Franchise new",
+    name: "New/Franchise",
     headline:
       "Run the showroom, the service drive and the factory scorecard together.",
     points: [
@@ -17,8 +17,9 @@ const DEALER_TYPES = [
     win: "Service retention and equity alerts at the repair order.",
   },
   {
-    name: "Independent used",
-    headline: "Buy right, price daily and turn faster than the lot down the road.",
+    name: "Used/Independent",
+    headline:
+      "Buy right, price daily and turn faster than the lot down the road.",
     points: [
       "Appraisal and auction buy lists with a maximum bid on each unit",
       "Daily repricing against live local comps, with aging alerts",
@@ -30,7 +31,8 @@ const DEALER_TYPES = [
   },
   {
     name: "Buy here pay here",
-    headline: "Sell the car and service the loan without a collections department.",
+    headline:
+      "Sell the car and service the loan without a collections department.",
     points: [
       "Payment schedules, reminders by text and voice, and promise-to-pay tracking",
       "Delinquency prediction to focus calls before an account rolls",
@@ -42,7 +44,8 @@ const DEALER_TYPES = [
   },
   {
     name: "Dealer groups",
-    headline: "One view across every rooftop, with each store still run locally.",
+    headline:
+      "One view across every rooftop, with each store still run locally.",
     points: [
       "Consolidated dashboards and rooftop-to-rooftop benchmarking",
       "Inventory transfers between stores with lot-level tracking",
@@ -54,7 +57,8 @@ const DEALER_TYPES = [
   },
   {
     name: "EV and specialty",
-    headline: "Sell a different kind of vehicle with a different kind of answer.",
+    headline:
+      "Sell a different kind of vehicle with a different kind of answer.",
     points: [
       "Battery health and range captured in appraisal and pricing",
       "Incentive and charging questions answered correctly in chat and voice",
@@ -85,16 +89,16 @@ export default function DealerTypesSection() {
             One platform for new, used and everything between.
           </h2>
           <p className="mt-5 max-w-2xl font-grotesk text-base leading-7 text-[#52525b]">
-            A franchise store, an independent lot, a buy-here-pay-here
-            operation and a twelve-rooftop group all run on the same core. What
-            changes is which engines lead.
+            A franchise store, an independent lot, a buy-here-pay-here operation
+            and a twelve-rooftop group all run on the same core. What changes is
+            which engines lead.
           </p>
         </header>
 
         <div
           role="tablist"
           aria-label="Dealer type"
-          className="mb-5 flex gap-2 overflow-x-auto pb-2"
+          className="relative z-10 mb-5 flex gap-2 overflow-x-auto pb-2"
         >
           {DEALER_TYPES.map((type, index) => (
             <button
@@ -105,7 +109,7 @@ export default function DealerTypesSection() {
               aria-selected={activeIndex === index}
               aria-controls="dealer-panel"
               onClick={() => setActiveIndex(index)}
-              className={`shrink-0 rounded border px-4 py-3 font-grotesk text-xs transition ${
+              className={`pointer-events-auto shrink-0 cursor-pointer rounded border px-4 py-3 font-grotesk text-xs transition ${
                 activeIndex === index
                   ? "border-[#B4101D] bg-[#B4101D] text-white"
                   : "border-black/10 bg-white text-[#52525b] hover:border-[#B4101D]/45 hover:text-[#111113]"

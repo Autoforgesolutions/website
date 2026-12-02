@@ -10,10 +10,10 @@ const STEPS = [
   {
     num: "01",
     label: "Connect",
-    title: "Plug-in in 48 hours.",
-    desc: "Auto Forge connects to your DMS, CRM, website, and inventory feeds in 48 hours — zero downtime, zero dev work.",
+    title: "Easy plug-in.",
+    desc: "Bring your DMS, CRM, website, and inventory feeds together with a straightforward setup.",
     video: "./step-01.mp4",
-    carImg: "./car4.png",
+    carImg: "./ford.png",
   },
   {
     num: "02",
@@ -21,8 +21,8 @@ const STEPS = [
     title: "AI learns your store.",
     desc: "Our models ingest your inventory, customer history, and market data to build a brain that's uniquely yours.",
     video: "./step-02.mp4",
-    carImg: "./car2.png",
-    carClass: "mt-5"
+    carImg: "./hyundai.png",
+    carClass: "mt-5",
   },
   {
     num: "03",
@@ -30,7 +30,7 @@ const STEPS = [
     title: "Results. Week over week.",
     desc: "Watch conversion rates and gross-per-unit climb every single week as the AI compounds its learning.",
     video: "./step-03.mp4",
-    carImg: "./car3.png",
+    carImg: "./toyota.png",
   },
 ];
 
@@ -119,7 +119,7 @@ export default function HowItWorks() {
 
         {isMobile ? (
           /* MOBILE LAYOUT */
-          <div className="flex flex-col gap-32">
+          <div className="flex flex-col gap-11">
             {STEPS.map((step, i) => (
               <div key={i} className="flex flex-col relative">
                 {/* Visual */}
@@ -138,7 +138,7 @@ export default function HowItWorks() {
                   <img
                     src={step.carImg}
                     alt={step.label}
-                    className="absolute bottom-[-15%] right-[-10%] w-[120%] max-w-none"
+                    className="absolute bottom-[-15%] left-0 right-0 ml-auto mr-auto w-[90%] max-w-none"
                     style={{
                       filter: "drop-shadow(0 20px 40px rgba(0,0,0,0.8))",
                       transform: "scale(1)",
@@ -289,29 +289,29 @@ export default function HowItWorks() {
                 </svg>
 
                 {/* Floating Cars (3D effect outside bounds) */}
-               {STEPS.map((step, i) => {
-  const isActive = activeStep === i;
+                {STEPS.map((step, i) => {
+                  const isActive = activeStep === i;
 
-  const bottomOffsets = ["-15%", "-0%", "-0%"];
+                  const bottomOffsets = ["-10%", "-10%", "-10%"];
 
-  return (
-    <img
-      key={i}
-      src={step.carImg}
-      alt={step.label}
-      className="absolute right-[-10%] w-[115%] max-w-none transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] z-30"
-      style={{
-        bottom: bottomOffsets[i],
-        opacity: isActive ? 1 : 0,
-        transform: isActive ? "scale(1)" : "scale(0.95)",
-        filter: isActive
-          ? "drop-shadow(0 40px 60px rgba(0,0,0,0.8)) brightness(1.1)"
-          : "drop-shadow(0 10px 20px rgba(0,0,0,0.5)) brightness(0.5)",
-        pointerEvents: isActive ? "auto" : "none",
-      }}
-    />
-  );
-})}
+                  return (
+                    <img
+                      key={i}
+                      src={step.carImg}
+                      alt={step.label}
+                      className="absolute w-[90%] left-0 right-0 ml-auto mr-auto max-w-none transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] z-30"
+                      style={{
+                        bottom: bottomOffsets[i],
+                        opacity: isActive ? 1 : 0,
+                        transform: isActive ? "scale(1)" : "scale(0.95)",
+                        filter: isActive
+                          ? "drop-shadow(0 40px 60px rgba(0,0,0,0.8)) brightness(1.1)"
+                          : "drop-shadow(0 10px 20px rgba(0,0,0,0.5)) brightness(0.5)",
+                        pointerEvents: isActive ? "auto" : "none",
+                      }}
+                    />
+                  );
+                })}
               </div>
             </div>
           </div>

@@ -5,12 +5,10 @@ import DealerTypesSection from "@/components/DealerTypesSection";
 import EnginesOverviewSection from "@/components/EnginesOverviewSection";
 import InventoryLotSection from "@/components/InventoryLotSection";
 import HowItWorks from "@/components/HowItWorks";
-import BuiltForResults from "@/components/BuiltForResults";
 import {
   CapabilitiesIndex,
   DayWithStore,
   DemoRequestSection,
-  ROIEstimator,
   SystemStrip,
   ThreeMovesSection,
   TrustSection,
@@ -32,8 +30,7 @@ export default function Home() {
       <HowItWorks/>
       <DayWithStore />
       <CapabilitiesIndex />
-      <BuiltForResults/>
-      <ROIEstimator />
+      {/* BuiltForResults and ROIEstimator are temporarily hidden, not removed. */}
       <LoginShowcaseSection />
       <ThreeMovesSection />
       <SystemStrip />
