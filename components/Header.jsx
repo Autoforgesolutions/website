@@ -76,7 +76,7 @@ export default function Header() {
             }
             style={{
               backgroundImage: "url('logo.svg')",
-              backgroundPosition: "center",
+              backgroundPosition: "left",
               backgroundRepeat: "no-repeat",
               backgroundSize: "contain",
               height: 70,
@@ -88,7 +88,7 @@ export default function Header() {
         <nav
           id="navbar-menu"
           aria-label="Main navigation"
-          className={`${menuOpen ? "flex" : "hidden"} absolute left-0 right-0 top-full flex-col gap-0 border-b border-white/10 px-6 py-3 md:static md:flex md:flex-row md:items-center md:gap-8 md:border-0 md:p-0`}
+          className={`${menuOpen ? "flex bg-black" : "hidden"} absolute left-0 right-0 top-full flex-col gap-0 border-b border-white/10 px-6 py-3 md:static md:flex md:flex-row md:items-center md:gap-8 md:border-0 md:p-0 z-1`}
         >
           {links.map(({ label, href }) => (
             <a
@@ -100,18 +100,34 @@ export default function Header() {
               {label}
             </a>
           ))}
+          <div className="flex flex-col gap-3 border-t border-white/10 py-4 md:hidden">
+            <a
+              href="#login"
+              className="inline-flex justify-center rounded-md border border-white/20 px-4 py-3 font-grotesk text-[10px] font-bold uppercase tracking-[0.14em] text-white/75 no-underline transition hover:border-white/50 hover:text-white"
+              onClick={() => setMenuOpen(false)}
+            >
+              Client login
+            </a>
+            <a
+              href="#lead-request"
+              className="inline-flex justify-center rounded-md border border-[#B30E1C]/70 bg-[#B30E1C] px-5 py-3 font-grotesk text-[10px] font-bold uppercase tracking-[0.14em] text-white no-underline transition hover:bg-[#d11a2a]"
+              onClick={() => setMenuOpen(false)}
+            >
+              Request demo
+            </a>
+          </div>
         </nav>
 
         <div className="flex shrink-0 items-center gap-3">
           <a
             href="#login"
-            className="hidden rounded-md border border-white/20 px-4 py-3 font-grotesk text-[10px] font-bold uppercase tracking-[0.14em] text-white/75 no-underline transition hover:border-white/50 hover:text-white sm:inline-flex"
+            className="hidden rounded-md border border-white/20 px-4 py-3 font-grotesk text-[10px] font-bold uppercase tracking-[0.14em] text-white/75 no-underline transition hover:border-white/50 hover:text-white md:inline-flex"
           >
             Client login
           </a>
           <a
             href="#lead-request"
-            className="hidden rounded-md border border-[#B30E1C]/70 bg-[#B30E1C] px-5 py-3 font-grotesk text-[10px] font-bold uppercase tracking-[0.14em] text-white no-underline transition hover:bg-[#d11a2a] sm:inline-flex"
+            className="hidden rounded-md border border-[#B30E1C]/70 bg-[#B30E1C] px-5 py-3 font-grotesk text-[10px] font-bold uppercase tracking-[0.14em] text-white no-underline transition hover:bg-[#d11a2a] md:inline-flex"
           >
             Request demo
           </a>
