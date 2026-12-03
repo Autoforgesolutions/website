@@ -6,10 +6,10 @@ import { useEffect } from "react";
 
 export const useMouseParallax = () => {
   useEffect(() => {
-    // Target the cinematic video for subtle parallax
-    const videoEl = document.getElementById("hero-video");
+    // Target the rendered frame sequence for subtle parallax.
+    const canvasEl = document.getElementById("hero-canvas");
 
-    if (!videoEl) return;
+    if (!canvasEl) return;
 
     let bgX = 0;
     let bgY = 0;
@@ -24,8 +24,8 @@ export const useMouseParallax = () => {
     };
 
     const animate = () => {
-      // Subtle scale + translate so the video never shows edges
-      videoEl.style.transform = `scale(1.06) translate(${bgX}px, ${bgY}px)`;
+      // Subtle scale + translate so the frame sequence never shows edges.
+      canvasEl.style.transform = `scale(1.06) translate(${bgX}px, ${bgY}px)`;
       rafId = requestAnimationFrame(animate);
     };
 

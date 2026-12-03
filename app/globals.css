@@ -162,9 +162,9 @@ body {
 /* ── Utility classes for things Tailwind can't express inline ── */
 
 /* Noise overlay animation */
-.animate-noise {
+/* .animate-noise {
   animation: noiseAnim 0.4s steps(1) infinite;
-}
+} */
 
 /* Grid lines background — complex multi-bg + mask */
 .bg-grid-lines {

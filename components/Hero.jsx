@@ -3,7 +3,7 @@
 
 import { useEffect, useRef } from "react";
 import { useLenis } from "@/hooks/useLenis";
-import { useScrollVideo } from "@/hooks/useScrollVideo";
+import { useScrollFrames } from "@/hooks/useScrollFrames";
 import { SCENES } from "@/hooks/scenes";
 
 const SCROLL_DISTANCE = 7000;
@@ -55,7 +55,7 @@ export default function Hero() {
   const heroRef = useRef(null);
 
   useLenis();
-  useScrollVideo("hero-video", "hero-canvas", SCROLL_DISTANCE);
+  useScrollFrames("hero-canvas", SCROLL_DISTANCE);
 
   // Floating dust particles
   useEffect(() => {
@@ -119,20 +119,7 @@ export default function Hero() {
           id="hero"
           className="relative w-full h-screen overflow-hidden bg-[#050507]"
         >
-          {/* Hidden video — seeked by hook, frames drawn to canvas */}
-          <video
-            id="hero-video"
-            muted
-            playsInline
-            preload="auto"
-            className="absolute opacity-0 pointer-events-none"
-            style={{ width: 1, height: 1 }}
-            aria-hidden="true"
-          >
-            <source src="./hero.mp4" type="video/mp4" />
-          </video>
-
-          {/* Canvas — zero-stutter frame rendering */}
+          {/* Canvas — sequential image frames are driven by scroll */}
           <canvas
             id="hero-canvas"
             className="absolute inset-0 w-full h-full z-[1] bg-[#050507]"
